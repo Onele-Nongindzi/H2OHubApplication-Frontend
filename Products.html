@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H2HUB - Our Products</title >
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .brand-checkbox { margin-right: 0.5rem; accent-color: #3b82f6; }
+        input[type='number']::-webkit-inner-spin-button,
+        input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+        #filter-panel { opacity: 0; transform: translateY(-10px); transition: all 0.3s ease; pointer-events: none; }
+        #filter-panel.filter-panel-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    </style>
+</head>
+<body class="font-sans bg-blue-100 text-gray-800">
+
+    <!-- YOUR EXACT HEADER — UNCHANGED -->
+    <header class="bg-white text-blue-800 shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="images/images/Logo.jpeg" alt="H₂OHUB Logo" class="h-20 w-auto bg-white/15 p-1 rounded-lg" />
+            </a>
+            <ul class="hidden md:flex space-x-6 items-center">
+                <li><a href="index.html" class="text-blue-900 hover:text-blue-200 font-semibold">Home</a></li>
+                <span class="text-gray-600">|</span>
+                <li><a href="about.html" class="text-blue-900 hover:text-blue-200 font-semibold">About Us</a></li>
+                <span class="text-gray-600">|</span>
+                <li><a href="Products.html" class="text-blue-900 hover:text-blue-200 font-semibold underline">Our Products</a></li>
+                <span class="text-gray-600">|</span>
+                <li><a href="contact.html" class="text-blue-900 hover:text-blue-200 font-semibold">Contact Us</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="text-blue-900 hover:text-blue-500 p-2 rounded-full transition duration-150 ease-in-out">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </a>
+                <div class="hidden md:flex flex-1 mx-8 max-w-lg relative">
+                    <input id="search-input" type="search" placeholder="Search products, brands, or sizes..." class="w-full p-2 pl-3 pr-12 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    <button id="search-button" class="bg-blue-900 text-white p-2 rounded-r-md hover:bg-blue-700 transition duration-150">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </div>
+                <div class="flex space-x-4 text-xl text-gray-600 items-center">
+                    <a href="wishlist.html" class="relative text-blue-900 p-1 hover:text-red-500 transition duration-150">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span id="wishlist-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </a>
+                    <a href="cart.html" class="relative text-blue-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+                        <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span> 
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="text-center py-10">
+        <h2 class="text-3xl font-bold text-blue-900">Our Products</h2>
+    </div>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- YOUR EXACT CATEGORY CARDS -->
+        <div class="flex justify-center space-x-6 mb-12 relative z-20">
+            <div id="still-water-category" class="w-64 relative">
+                <div onclick="toggleFilterPanel('still')" class="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-blue-600 cursor-pointer transition duration-300 ease-in-out hover:shadow-xl" id="still-water-card">
+                    <div class="h-40 flex items-center justify-center bg-white">
+                        <img src="images/images/aquelle still 500ml.jpg" alt="Still Water" class="h-60 object-contain p-6">
+                    </div>
+                    <div class="p-3 text-center">
+                        <p class="text-xl font-calistoga font-semibold text-blue-700">Still Water</p>
+                    </div>
+                </div>
+            </div>
+            <div id="sparkling-water-category" class="w-64 relative">
+                <div onclick="toggleFilterPanel('sparkling')" class="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-transparent cursor-pointer transition duration-300 ease-in-out hover:shadow-xl" id="sparkling-water-card">
+                    <div class="h-40 flex items-center justify-center bg-white">
+                        <img src="images/images/aquelle sparkling 500ml.jpg" alt="Sparkling Water" class="h-60 object-contain p-6">
+                    </div>
+                    <div class="p-3 text-center">
+                        <p class="text-xl font-semibold text-blue-700">Sparkling Water</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- YOUR EXACT FILTER PANEL -->
+        <div class="absolute w-64 z-30 mt-[-15px] hidden" id="filter-panel-container">
+            <div id="filter-panel" class="bg-white rounded-lg shadow-2xl p-4 border border-blue-200">
+                <h3 class="text-lg font-bold mb-3 text-blue-700" id="filter-panel-title"></h3>
+                <label for="product-brand" class="block mb-2 font-medium text-gray-700">Brand</label>
+                <select id="product-brand" class="w-full p-2 mb-4 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">All Brands</option>
+                    <option value="aQuelle">aQuelle</option>
+                    <option value="Bonaqua">Bonaqua</option>
+                    <option value="Thirsti">Thirsti</option>
+                </select>
+                <label for="product-size" class="block mb-2 font-medium text-gray-700">Size</label>
+                <select id="product-size" class="w-full p-2 mb-4 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">All Sizes</option>
+                    <option value="330ml">330ml</option>
+                    <option value="500ml">500ml</option>
+                    <option value="1L">1L</option>
+                    <option value="1.5L">1.5L</option>
+                    <option value="5L">5L</option>
+                </select>
+                <button onclick="applyFilter()" class="w-full bg-blue-600 text-white py-2 rounded shadow-md hover:bg-blue-700 transition duration-150">
+                    Apply Filter
+                </button>
+            </div>
+        </div>
+
+        <h2 class="text-3xl font-calistoga font-semibold text-gray-800 mb-6 mt-8">Product Listings</h2>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"></div>
+    </main>
+
+    <script>
+        let products = []; // Real products from backend with real IDs
+        let currentCategory = 'still';
+
+        // Load real products from your Spring Boot backend
+        async function loadProducts() {
+            try {
+                const res = await fetch('http://localhost:8080/api/products');
+                products = await res.json();
+                applyFilter(); // Show still water by default
+                updateCounters();
+            } catch (err) {
+                // Fallback to static data if backend is down
+                products = ALL_PRODUCTS.map((p, i) => ({ ...p, id: i + 1 }));
+                applyFilter();
+            }
+        }
+
+        // Your original static data (for fallback)
+        const ALL_PRODUCTS = [ /* ← keep your full array here exactly as you had */ ];
+
+        function productCardHTML(p, index) {
+            const realId = p.id;
+            return `
+                <div class="bg-white rounded-xl shadow-lg border border-white hover:shadow-xl transition duration-300">
+                    <div class="h-56 flex items-center justify-center bg-transparent p-4">
+                        <img src="${p.image}" alt="${p.name}" class="max-h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm font-semibold text-gray-800">${p.name} (${p.size || p.size})</p>
+                        <p class="text-xs text-gray-500">${p.brand}</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xl font-bold text-blue-800">R${Number(p.price).toFixed(2)}</span>
+                        </div>
+                        <div class="flex items-center mt-3 space-x-2">
+                            <button onclick="updateQuantity(${realId}, -1)" class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-lg font-bold">-</button>
+                            <input type="number" id="qty-${realId}" value="1" min="1" class="w-16 text-center border rounded-md py-1" readonly>
+                            <button onclick="updateQuantity(${realId}, 1)" class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-lg font-bold">+</button>
+                        </div>
+                        <button onclick="addToCart(${realId})" 
+                                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center justify-center space-x-2 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+                            <span>Add to Cart</span>
+                        </button>
+                        <button onclick="toggleWishlist(${realId}, this)" 
+                                class="mt-2 w-full text-gray-400 hover:text-red-500 flex justify-center transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateQuantity(id, change) {
+            const input = document.getElementById(`qty-${id}`);
+            let val = parseInt(input.value) + change;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+// REPLACE YOUR CURRENT addToCart() WITH THIS ONE ↓↓↓
+async function addToCart(productId) {
+    const qty = parseInt(document.getElementById(`qty-${productId}`).value) || 1;
+
+    try {
+        const response = await fetch('http://localhost:8080/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity: qty })  // ← NOW MATCHES BACKEND!
+        });
+
+        if (!response.ok) {
+            const error = await response.text();
+            throw new Error(error);
+        }
+
+        const result = await response.json();
+        alert(result.message || `Added ${qty} item(s) to cart!`);
+
+        // Update cart counter instantly
+        updateCartCounter();
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to add to cart: " + err.message);
+    }
+}
+        async function toggleWishlist(productId, button) {
+            try {
+                const res = await fetch('http://localhost:8080/api/wishlist/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId })
+                });
+                if (!res.ok) throw new Error(await res.text());
+
+                const msg = await res.text();
+                const svg = button.querySelector('svg');
+                if (msg.includes("Added")) {
+                    svg.classList.add('text-red-500', 'fill-red-500');
+                } else {
+                    svg.classList.remove('text-red-500', 'fill-red-500');
+                }
+                updateWishlistCounter();
+            } catch (e) {
+                alert("Wishlist failed: " + e.message);
+            }
+        }
+
+        async function markWishlistItems() {
+            try {
+                const res = await fetch('http://localhost:8080/api/wishlist');
+                const items = await res.json();
+                const ids = items.map(i => i.id);
+                document.querySelectorAll('button[onclick^="toggleWishlist"]').forEach(btn => {
+                    const id = parseInt(btn.getAttribute('onclick').match(/\d+/)[0]);
+                    if (ids.includes(id)) {
+                        btn.querySelector('svg').classList.add('text-red-500', 'fill-red-500');
+                    }
+                });
+            } catch (e) {}
+        }
+
+        async function updateWishlistCounter() {
+            try {
+                const res = await fetch('http://localhost:8080/api/wishlist/count');
+                const count = await res.json();
+                const c = document.getElementById('wishlist-counter');
+                c.textContent = count;
+                c.classList.toggle('hidden', count === 0);
+            } catch (e) {}
+        }
+
+        async function updateCartCounter() {
+            try {
+                const res = await fetch('http://localhost:8080/api/cart/count');
+                const data = await res.json();
+                const c = document.getElementById('cart-counter');
+                c.textContent = data.count || 0;
+                c.classList.toggle('hidden', (data.count || 0) === 0);
+            } catch (e) {}
+        }
+
+        async function updateCounters() {
+            await Promise.all([updateWishlistCounter(), updateCartCounter()]);
+        }
+
+        // Your exact filter & category logic — unchanged
+        const filterPanelContainer = document.getElementById('filter-panel-container');
+        const filterPanel = document.getElementById('filter-panel');
+        const productGrid = document.getElementById('product-grid');
+        const stillCard = document.getElementById('still-water-card');
+        const sparklingCard = document.getElementById('sparkling-water-card');
+        const brandSelect = document.getElementById('product-brand');
+        const sizeSelect = document.getElementById('product-size');
+
+        function setActiveCategory(category) {
+            currentCategory = category;
+            stillCard.parentElement.classList.toggle('border-blue-600', category === 'still');
+            stillCard.parentElement.classList.toggle('border-transparent', category !== 'still');
+            sparklingCard.parentElement.classList.toggle('border-blue-600', category === 'sparkling');
+            sparklingCard.parentElement.classList.toggle('border-transparent', category !== 'sparkling');
+
+            const leftPos = category === 'still' 
+                ? document.getElementById('still-water-category').offsetLeft 
+                : document.getElementById('sparkling-water-category').offsetLeft;
+            filterPanelContainer.style.left = `${leftPos}px`;
+            document.getElementById('filter-panel-title').textContent = `${category.charAt(0).toUpperCase() + category.slice(1)} Water Filters`;
+            brandSelect.value = ''; sizeSelect.value = '';
+            applyFilter(false);
+        }
+
+        function toggleFilterPanel(category) {
+            if (filterPanel.classList.contains('filter-panel-open') && currentCategory === category) {
+                closeFilterPanel();
+            } else {
+                setActiveCategory(category);
+                filterPanelContainer.classList.remove('hidden');
+                setTimeout(() => filterPanel.classList.add('filter-panel-open'), 10);
+            }
+        }
+
+        function closeFilterPanel() {
+            filterPanel.classList.remove('filter-panel-open');
+            setTimeout(() => filterPanelContainer.classList.add('hidden'), 300);
+        }
+
+        function applyFilter(shouldClose = true) {
+            const brand = brandSelect.value;
+            const size = sizeSelect.value;
+            const filtered = products.filter(p => {
+                const catMatch = p.type === currentCategory;
+                const brandMatch = !brand || p.brand === brand;
+                const sizeMatch = !size || p.size === size;
+                return catMatch && brandMatch && sizeMatch;
+            });
+
+            productGrid.innerHTML = filtered.length === 0 
+                ? `<div class="col-span-full p-8 text-center bg-yellow-50 rounded-lg text-yellow-800 border border-yellow-300"><p class="font-bold">No products found</p></div>`
+                : filtered.map((p, i) => productCardHTML(p, i)).join('');
+
+            markWishlistItems();
+            if (shouldClose) closeFilterPanel();
+        }
+
+        document.addEventListener('click', e => {
+            if (!filterPanelContainer.contains(e.target) && 
+                !stillCard.contains(e.target) && 
+                !sparklingCard.contains(e.target)) {
+                closeFilterPanel();
+            }
+        });
+
+        // Search functionality (unchanged)
+        document.getElementById('search-button').addEventListener('click', () => {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            if (!q) { applyFilter(false); return; }
+            const results = products.filter(p => 
+                p.name.toLowerCase().includes(q) || 
+                (p.brand && p.brand.toLowerCase().includes(q)) || 
+                (p.size && p.size.toLowerCase().includes(q))
+            );
+            productGrid.innerHTML = results.length === 0 
+                ? `<div class="col-span-full text-center p-10 text-red-600">No results for "${q}"</div>`
+                : results.map((p, i) => productCardHTML(p, i)).join('');
+            markWishlistItems();
+            closeFilterPanel();
+        });
+
+        // Load everything
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            updateCounters();
+        });
+    </script>
+
+  <!--  Footer -->
+
+    <footer class="bg-gray-800 text-gray-300 pt-10 pb-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
+                <div class="flex items-center space-x-2 mb-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7.589 2 4 5.589 4 10.001c0 4.28 4.223 8.243 7.734 11.488.136.12.321.191.509.191.187 0 .373-.071.51-.191C15.777 18.243 20 14.28 20 10.001 20 5.589 16.411 2 12 2zm0 14c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4z"/></svg><p>Johannesburg</p></div>
+                <p class="mb-2 text-sm ml-6">South Africa</p>
+                <div class="flex items-center space-x-2 mb-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 4.414L16.058 5.828c.843.955 1.488 2.067 1.905 3.267.417 1.2.625 2.457.625 3.75 0 5.514-4.486 10-10 10S-.016 16.515-.016 11c0-2.31 1.054-4.38 2.625-5.839L4.053 3.77c.39.406.591.93.587 1.472-.002.542-.204 1.066-.595 1.472L2.617 7.712c-.22.21-.334.498-.328.791.006.294.12.58.34.789 1.154 1.114 1.76 2.584 1.76 4.108 0 4.411 3.589 8 8 8s8-3.589 8-8c0-1.524-.606-2.994-1.76-4.108-.22-.21-.334-.498-.328-.791.006-.294.12-.58.34-.789l1.438-1.486c.39-.406.591-.93.587-1.472-.002-.542-.204-1.066-.595-1.472zM12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm3 10c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z"/></svg><p>+27 76 000 0000</p></div>
+                <div class="flex items-center space-x-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg><p><a href="mailto:info@h2hub.co.za" class="hover:text-blue-400 transition">info@h2hub.co.za</a></p></div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
+                    <li><a href="about.html" class="text-blue-400 font-semibold transition">About Us</a></li>
+                    <li><a href="Products.html" class="hover:text-blue-400 transition">Our Products</a></li>
+                    <li><a href="about.html#OurFeaturedBrands" class="hover:text-blue-400 transition">Our Featured Brands</a></li>
+                    <li><a href="contact.html" class="hover:text-blue-400 transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Customer Support</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">FAQs</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Delivery Information</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Return Policy</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Payment Options</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Trading Hours</h3>
+                <p class="mb-6 text-sm">Mon to Fri: 08:00 – 16:00</p>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-xs text-gray-500">
+            <p>&copy; 2025 H2HUB. All rights reserved. | <a href="Ts&Cs.html#privacy-policy" class="hover:text-white underline transition">Privacy Policy</a> | <a href="Ts&Cs.html" class="hover:text-white underline transition">Terms & Conditions</a></p>
+        </div>
+    </footer>
+</body>
+</html>

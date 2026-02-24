@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>H₂OHUB - Checkout</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: {
+            primary: '#0b7b43',
+            dark: '#0a2b2a',
+            'light-blue': '#e6f4f1',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm py-5 px-8 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <h1 class="text-3xl font-bold text-primary">H<sub>2</sub>O<span class="text-sky-500">HUB</span></h1>
+      <p class="text-sm text-gray-600">Connecting your water world</p>
+    </div>
+    <div class="flex space-x-6 text-gray-600">
+      <a href="#" class="hover:text-primary">Home</a>
+      <a href="#" class="hover:text-primary">About Us</a>
+      <a href="#" class="hover:text-primary">Our Products</a>
+      <a href="#" class="hover:text-primary">Contact Us</a>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-6 py-12 grid lg:grid-cols-3 gap-10">
+    
+    <!-- Left: Checkout Form -->
+    <div class="lg:col-span-2 space-y-10">
+      <div class="bg-white rounded-2xl shadow-lg p-8">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-3xl font-bold text-dark">Checkout</h2>
+        </div>
+        <hr class="border-gray-200">
+
+        <!-- Delivery Address -->
+        <div class="mt-10">
+          <div class="flex items-center gap-3 mb-6">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2L2 10h3v8h5v-5h4v5h5v-8h3L10 2z"/></svg>
+            <h3 class="text-xl font-semibold">Delivery Address</h3>
+          </div>
+          <div class="grid md:grid-cols-2 gap-5">
+            <input type="text" placeholder="Full Name" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <input type="text" placeholder="Phone Number" id="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <input type="text" placeholder="Street Address" id="address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg md:col-span-2">
+            <input type="text" placeholder="City" id="city" required class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+            <input type="text" placeholder="Postal Code" id="postal" required class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="mt-10">
+          <div class="flex items-center gap-3 mb-6">
+            <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4h12c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/></svg>
+            <h3 class="text-xl font-semibold">Payment Method</h3>
+          </div>
+
+          <button onclick="payWithPaystack()" class="w-full bg-primary hover:bg-emerald-700 text-white font-bold py-5 px-8 rounded-full text-lg transition transform hover:scale-105 shadow-lg">
+            Pay with Paystack (Card • Bank • USSD)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Order Summary -->
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-2xl shadow-lg p-8 sticky top-8">
+        <h3 class="text-2xl font-bold mb-6">Order Summary</h3>
+        <div class="space-y-4 pb-6 border-b">
+          <div class="flex justify-between">
+            <span>Subtotal</span>
+            <strong>R</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Delivery</span>
+            <strong class="text-green-600">Free</strong>
+          </div>
+        </div>
+        <div class="pt-6">
+          <div class="flex justify-between text-2xl font-bold text-primary">
+            <span>Total</span>
+            <strong>R</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white mt-20 py-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+        <p>Johannesburg<br>South Africa<br>+27 76 000 0000<br>info@h2ohub.co.za</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+        <p>Home • About Us • Browse Brands • Our Partners • Contact Us</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold mb-4">Customer Support</h3>
+        <p>FAQs • Delivery Information • Return Policy • Payment Options</p>
+        <p class="mt-6"><strong>Trading Hours</strong><br>Mon to Fri: 08:00 – 16:00</p>
+      </div>
+    </div>
+    <div class="text-center mt-12">
+      <div class="flex justify-center space-x-8 mb-6">
+        <a href="#" class="text-3xl">Facebook</a>
+        <a href="#" class="text-3xl">Instagram</a>
+        <a href="#" class="text-3xl">X</a>
+        <a href="#" class="text-3xl">WhatsApp</a>
+      </div>
+      <p class="text-sm opacity-70">© 2025 H2OHUB. All rights reserved. Privacy Policy | Terms & Conditions</p>
+    </div>
+  </footer>
+
+  <script>
+    function payWithPaystack() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      if (!name || !phone) return alert("Please fill in your name and phone");
+
+      const email = name.split(" ")[0].toLowerCase() + "@h2ohub.co.za";
+      const amountInKobo = 14596; // R145.96
+
+      fetch("http://localhost:8080/api/payment/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          amountInKobo: amountInKobo,
+          orderId: "H2O_" + Date.now()
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (!data.status && !data.data) throw new Error("Payment init failed");
+
+        PaystackPop.setup({
+          key: 'pk_test_b4d6d7e795ab59b53f7dbb9daa0cb129f0ed6c5f', 
+          email: email,
+          amount: amountInKobo,
+          ref: data.data?.reference || data.reference,
+          callback: function(response) {
+            alert("Payment Successful! Ref: " + response.reference);
+            window.location.href = "thank-you.html";
+          },
+          onClose: function() {
+            alert("Payment cancelled");
+          }
+        }).openIframe();
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Could not connect to payment server. Is your Spring Boot running?");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H2HUB - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <style>
+      /* Custom styles if needed, or to override Tailwind for specific elements */
+        .brand-checkbox {
+            margin-right: 0.5rem;
+            accent-color: #3b82f6; /* Example: blue accent for checkboxes */
+        }
+        /* Hide default number input arrows */
+        input[type='number']::-webkit-inner-spin-button,
+        input[type='number']::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type='number'] {
+            -webkit-appearance: textfield;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+      /* Custom CSS for the Slideshow Effect */
+.slideshow-bg {
+    /* Ensures the image covers the whole area */
+    background-size: cover;
+    background-position: center;
+    /* Default background image */
+    background-image: url("images/images/homepage 4.jpg");
+    /* SMOOTH TRANSITION: This creates the fade effect */
+    transition: background-image 2s ease-in-out;
+}
+    </style>
+
+<header class="bg-white text-blue-800 shadow-md sticky top-0 z-50">
+    <nav class="container mx-auto flex justify-between items-center p-4">
+        <a href="index.html" class="flex items-center space-x-2">
+            <img src="images/images/Logo.jpeg" alt="H₂OHUB Logo" class="h-20 w-auto bg-white/15 p-1 rounded-lg" />
+        </a>
+
+        <ul class="hidden md:flex space-x-6 items-center">
+            <li><a href="index.html" class="text-blue-900 hover:text-blue-200 font-semibold">Home</a></li>
+            <span class="text-gray-600">|</span>
+            <li><a href="about.html" class="text-blue-900 hover:text-blue-200 font-semibold underline">About Us</a></li>
+            <span class="text-gray-600">|</span>
+            <li><a href="Products.html" class="text-blue-900 hover:text-blue-200 font-semibold">Our Products</a></li>
+            <span class="text-gray-600">|</span>
+            <li><a href="contact.html" class="text-blue-900 hover:text-blue-200 font-semibold">Contact Us</a></li>
+        </ul>
+
+        <div class="flex items-center space-x-4">
+            <a href="login.html" class="text-blue-900 hover:text-blue-500 p-2 rounded-full transition duration-150 ease-in-out">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+            </a>
+
+            <!-- Search Bar (kept for consistency) -->
+            <div class="hidden md:flex flex-1 mx-8 max-w-lg relative">
+                <input id="search-input" type="search" placeholder="Search products, brands, or sizes..." 
+                       class="w-full p-2 pl-3 pr-12 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <button id="search-button" class="bg-blue-900 text-white p-2 rounded-r-md hover:bg-blue-700 transition duration-150">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Wishlist & Cart Icons with Live Counters -->
+            <div class="flex space-x-4 text-xl items-center">
+                <a href="wishlist.html" class="relative text-blue-900 p-1 hover:text-red-500 transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    <span id="wishlist-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                </a>
+
+                <a href="cart.html" class="relative text-blue-900">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4z"></path>
+                    </svg>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+    <!--  Home Section with Background -->
+
+<section
+  id="home"
+  class="h-screen flex flex-col justify-center items-center text-center bg-cover bg-center bg-no-repeat relative slideshow-bg"
+>
+  <!-- Optional: Overlay for readability -->
+  <div class="absolute inset-0 bg-blue-900/40"></div>
+
+  <div class="relative z-10 px-6">
+    <h2 class="text-4xl font-bold mb-4 text-white drop-shadow-md">
+      Welcome to H₂OHUB
+    </h2>
+    <p class="text-lg max-w-xl text-gray-100">
+      Delivering premium bottled water from trusted brands to you.
+    </p>
+    <a
+      href="Products.html"
+      class="mt-6 inline-block bg-white text-blue-600 px-5 py-2 rounded-lg font-semibold hover:bg-gray-200 transition"
+      >View Our Products</a
+    >
+  </div>
+</section>
+
+<section class="bg-white py-12 shadow-md">
+    <div class="py-12 text-center px-4">
+        <h1 class="text-6xl sm:text-4xl tracking-wide text-blue-900 font-bold">
+            SHOP EARTH'S PUREST WATER    
+        </h1>
+    </div>
+
+     <section class="md:col-span-3">
+    <div class="max-w-6xl mx-auto items-center">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="bg-white pb-14 rounded-lg shadow-sm text-center"><br>
+                    <img src="images/images/aquelle still 330ml.jpg"><br>
+                    <h3 class="text-sm font-family tracking-wider text-blue-900 font-bold">Events, Office & Kids-friendly</h3>
+                </div>
+
+                <div class="bg-white pt-3 rounded-lg shadow-sm text-center">
+                    <img src="images/images/aquelle still 500ml.jpg"><br>
+                    <h3 class="text-sm font-family tracking-wider text-blue-900 font-bold">Everyday Hydration</h3>
+                </div>
+
+                <div class="bg-white pt-12 rounded-lg shadow-sm text-center">
+                    <img src="images/images/aquelle still 750ml.jpg"><br><br>
+                    <h3 class="text-sm font-family tracking-wider text-blue-900 font-bold">Active Lifestyle</h3>
+                     </div>
+
+                <div class="bg-white pt-6 rounded-lg shadow-sm text-center">
+                    <img src="images/images/1.5L homepage.jpg"><br>
+                    <h3 class="text-sm font-family tracking-wider text-blue-900 font-bold">Ongoing Hydration</h3>
+                </div>
+
+                <div class="bg-white pt-0 rounded-lg shadow-sm text-center">
+                    <img src="images/images/5L homepage.jpg">
+                    <h3 class="text-sm font-family tracking-wider text-blue-900 font-bold">Family & Group Use</h3>
+        </div>
+    </section>
+</main>
+<script>
+    // This makes cart & wishlist counters update LIVE on EVERY page
+    async function updateCartCounter() {
+        try {
+            const res = await fetch('http://localhost:8080/api/cart/count');
+            const data = await res.json();
+            const counter = document.getElementById('cart-counter');
+            if (counter) {
+                counter.textContent = data.count || 0;
+                counter.classList.toggle('hidden', (data.count || 0) === 0);
+            }
+        } catch (e) { console.log("Cart count failed (normal if backend off)"); }
+    }
+
+    async function updateWishlistCounter() {
+        try {
+            const res = await fetch('http://localhost:8080/api/wishlist/count');
+            const count = await res.json();
+            const counter = document.getElementById('wishlist-counter');
+            if (counter) {
+                counter.textContent = count;
+                counter.classList.toggle('hidden', count === 0);
+            }
+        } catch (e) { console.log("Wishlist count failed"); }
+    }
+
+    // Update counters on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartCounter();
+        updateWishlistCounter();
+    });
+
+    // Optional: Update every 5 seconds (so counters stay fresh when user switches tabs)
+    setInterval(() => {
+        updateCartCounter();
+        updateWishlistCounter();
+    }, 5000);
+</script>
+
+    <!--  Footer -->
+
+    <footer class="bg-gray-800 text-gray-300 text-align-left pt-10 pb-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
+                <div class="flex items-center space-x-2 mb-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7.589 2 4 5.589 4 10.001c0 4.28 4.223 8.243 7.734 11.488.136.12.321.191.509.191.187 0 .373-.071.51-.191C15.777 18.243 20 14.28 20 10.001 20 5.589 16.411 2 12 2zm0 14c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4z"/></svg><p>Johannesburg</p></div>
+                <p class="mb-2 text-sm ml-6">South Africa</p>
+                <div class="flex items-center space-x-2 mb-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 4.414L16.058 5.828c.843.955 1.488 2.067 1.905 3.267.417 1.2.625 2.457.625 3.75 0 5.514-4.486 10-10 10S-.016 16.515-.016 11c0-2.31 1.054-4.38 2.625-5.839L4.053 3.77c.39.406.591.93.587 1.472-.002.542-.204 1.066-.595 1.472L2.617 7.712c-.22.21-.334.498-.328.791.006.294.12.58.34.789 1.154 1.114 1.76 2.584 1.76 4.108 0 4.411 3.589 8 8 8s8-3.589 8-8c0-1.524-.606-2.994-1.76-4.108-.22-.21-.334-.498-.328-.791.006-.294.12-.58.34-.789l1.438-1.486c.39-.406.591-.93.587-1.472-.002-.542-.204-1.066-.595-1.472zM12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm3 10c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z"/></svg><p>+27 76 000 0000</p></div>
+                <div class="flex items-center space-x-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg><p><a href="mailto:info@h2hub.co.za" class="hover:text-blue-400 transition">info@h2hub.co.za</a></p></div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="text-blue-400 font-semibold transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-blue-400 transition">About Us</a></li>
+                    <li><a href="Products.html" class="hover:text-blue-400 transition">Our Products</a></li>
+                    <li><a href="about.html#OurFeaturedBrands" class="hover:text-blue-400 transition">Our Featured Brands</a></li>
+                    <li><a href="contact.html" class="hover:text-blue-400 transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Customer Support</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">FAQs</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Delivery Information</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Return Policy</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Payment Options</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Trading Hours</h3>
+                <p class="mb-6 text-sm">Mon to Fri: 08:00 – 16:00</p>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-xs text-gray-500">
+            <p>&copy; 2025 H2HUB. All rights reserved. | <a href="Ts&Cs.html#privacy-policy" class="hover:text-white underline transition">Privacy Policy</a> | <a href="Ts&Cs.html#terms-conditions" class="hover:text-white underline transition">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+    <!-- ✅ Optional smooth scroll script -->
+    <script>
+      document.querySelectorAll("index.html#OurPartners").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute("href"));
+          target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>

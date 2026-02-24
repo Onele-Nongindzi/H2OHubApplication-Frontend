@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H2HUB - Customer Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <style>
+        /* Custom styles if needed, or to override Tailwind for specific elements */ 
+        .brand-checkbox {
+            margin-right: 0.5rem;
+            accent-color: #3b82f6; /* Example: blue accent for checkboxes */    
+        }
+        /* Hide default number input arrows */
+        input[type='number']::-webkit-inner-spin-button,
+        input[type='number']::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type='number'] {
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="font-sans bg-blue-100 text-gray-800">
+    <header class="bg-white text-blue-800 shadow-md sticky top-0 z-50">
+  <nav class="container mx-auto flex justify-between items-center p-4">
+
+  <!-- ✅ Logo -->
+<a href="Customer.html" class="flex items-center space-x-2">
+  <img
+    src="images/images/Logo.jpeg"
+    alt="H₂OHUB Logo"
+    class="h-20 w-auto bg-white/15 p-1 rounded-lg"
+  />
+</a>
+
+    <!-- ✅ Navigation Links -->
+    <ul class="hidden md:flex space-x-6 items-center">
+      <li><a href="index.html" class="text-blue-900 hover:text-blue-200 font-semibold">Home</a></li>
+      <span class="text-gray-600">|</span>
+      <li><a href="about.html" class="text-blue-900 hover:text-blue-200 font-semibold">About Us</a></li>
+      <span class="text-gray-600">|</span>
+      <li><a href="Products.html" class="text-blue-900 hover:text-blue-200 font-semibold">Our Products</a></li>
+      <span class="text-gray-600">|</span>
+      <li><a href="contact.html" class="text-blue-900 hover:text-blue-200 font-semibold">Contact Us</a></li>
+    </ul>
+
+    <!-- ✅ Login / Sign Up Button -->
+    <div class="flex items-center space-x-4">
+                <a href="login.html" class="text-blue-900 hover:text-blue-500 p-2 rounded-full transition duration-150 ease-in-out">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span class="sr-only">Login</span>
+                </a>
+
+    <!-- ✅ Icons (Search + Cart) -->
+<div class="flex items-center space-x-4">
+  <!-- Search Icon -->
+  <button
+    class="text-blue-900 relative p-2 hover:bg-blue-500 rounded-full transition"
+    title="Search"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.8"
+      stroke="blue"
+      class="w-6 h-6"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12"
+      />
+    </svg>
+  </button>
+
+   <!-- Cart Icon -->
+ <button
+   class="text-blue-900 relative hover:bg-blue-500 p-2 rounded-full transition"
+   title="Cart"
+ >
+   <svg
+     xmlns="http://www.w3.org/2000/svg"
+     fill="none"
+     viewBox="0 0 24 24"
+     stroke-width="1.8"
+     stroke="blue"
+     class="w-6 h-6"
+   >
+     <path
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h12.6M9 21a1 1 0 11-2 0 1 1 0 012 0zm8 0a1 1 0 11-2 0 1 1 0 012 0z"
+     />
+   </svg>
+    </button>
+
+          <!-- Wishlist icon -->
+<button
+  class="text-blue-900 hover:bg-blue-500 p-2 rounded-full transition"
+  title="Wishlist"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke-width="1.8"
+    stroke="blue"
+    class="w-6 h-6"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.364l-7.682-7.682a4.5 4.5 0 010-6.364z"
+    />
+  </svg>
+</button>
+</header>
+    </section>
+
+        <main class="container mx-auto mt-8 mb-16">
+
+    <div class="max-w-4xl mx-auto py-18 px-4 sm:px-6 lg:px-8 bg-blue-100">
+
+    <h2 class="text-2xl font-semibold text-blue-900 mb-6 flex items-center">
+        1. FAQs (Frequently Asked Questions)
+    </h2>
+    <div class="space-y-4 mb-10">
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition duration-150 ease-in-out">
+                <span class="text-lg text-blue-900 font-medium flex items-center">
+                    <span class="text-blue-900 font-bold text-xl mr-3">+</span>
+                    How do I place an order?
+                </span>
+                <!-- BOLD SVG Icon for greater visual weight -->
+                <svg class="h-6 w-6 text-black transform transition duration-200 ease-in-out" 
+                     fill="none" 
+                     stroke="currentColor" 
+                     viewBox="0 0 24 24" 
+                     xmlns="http://www.w3.org/2000/svg"
+                     stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+            </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition duration-150 ease-in-out">
+                <span class="text-lg text-blue-900 font-medium flex items-center">
+                    <span class="text-blue-900 font-bold text-xl mr-3">+</span>
+                    What payment methods do you accept?
+                </span>
+                <!-- BOLD SVG Icon for greater visual weight -->
+                <svg class="h-6 w-6 text-black transform transition duration-200 ease-in-out" 
+                     fill="none" 
+                     stroke="currentColor" 
+                     viewBox="0 0 24 24" 
+                     xmlns="http://www.w3.org/2000/svg"
+                     stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition duration-150 ease-in-out">
+                <span class="text-lg text-blue-900 font-medium flex items-center">
+                    <span class="text-blue-900 font-bold text-xl mr-3">+</span>
+                    How long does delivery take?
+                </span>
+                
+        <!-- BOLD SVG Icon for greater visual weight -->
+                <svg class="h-6 w-6 text-black transform transition duration-200 ease-in-out" 
+                     fill="none" 
+                     stroke="currentColor" 
+                     viewBox="0 0 24 24" 
+                     xmlns="http://www.w3.org/2000/svg"
+                     stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+        
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition duration-150 ease-in-out">
+                <span class="text-lg text-blue-900 font-medium flex items-center">
+                    <span class="text-blue-900 font-bold text-xl mr-3">+</span>
+                    Can I track my order?
+                </span>
+                <!-- BOLD SVG Icon for greater visual weight -->
+                <svg class="h-6 w-6 text-black transform transition duration-200 ease-in-out" 
+                     fill="none" 
+                     stroke="currentColor" 
+                     viewBox="0 0 24 24" 
+                     xmlns="http://www.w3.org/2000/svg"
+                     stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition duration-150 ease-in-out">
+                <span class="text-lg text-blue-900 font-medium flex items-center">
+                    <span class="text-blue-900 font-bold text-xl mr-3">+</span>
+                     Do you offer bulk or corporate orders?
+                </span>
+                <!-- BOLD SVG Icon for greater visual weight -->
+                <svg class="h-6 w-6 text-black transform transition duration-200 ease-in-out" 
+                     fill="none" 
+                     stroke="currentColor" 
+                     viewBox="0 0 24 24" 
+                     xmlns="http://www.w3.org/2000/svg"
+                     stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+        <!-- 2. Delivery Information -->
+<div class="mb-10">
+  <h2 class="text-2xl font-semibold text-blue-900 mb-4 flex items-center">
+    <!-- Truck icon -->
+    <svg class="w-6 h-6 mr-3 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h13v10H3zM16 10h4l1 3v4h-5v-7zM5 17a2 2 0 100 4 2 2 0 000-4zm12 0a2 2 0 100 4 2 2 0 000-4z" />
+    </svg>
+    2. Delivery Information
+  </h2>
+  <p class="text-black leading-relaxed ml-9">
+    We deliver nationwide through our trusted courier partners.
+    Delivery times vary by location — typically <strong>2 to 5 business days.</strong>
+    Free delivery for orders <strong> above R500</strong>. 
+    
+  </p>
+</div>
+
+<!-- 3. Return Policy -->
+<div class="mb-10">
+  <h2 class="text-2xl font-semibold text-blue-900 mb-4 flex items-center">
+    <!-- Undo/Return icon -->
+    <svg class="w-6 h-6 mr-3 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h7a4 4 0 014 4v7M3 10l4 4m-4-4l4-4" />
+    </svg>
+    3. Return Policy
+  </h2>
+  <p class="text-black leading-relaxed ml-9">
+    If you receive the <strong>wrong order</strong> or <strong>damaged products</strong>, please contact us within
+    <strong>7 days of delivery</strong>. We'll gladly assist with replacements or returns according to our policy.
+  </p>
+</div>
+
+<!-- 4. Payment Options -->
+<div class="mb-10">
+  <h2 class="text-2xl font-semibold text-blue-900 mb-4 flex items-center">
+    <!-- Credit card icon -->
+    <svg class="w-6 h-6 mr-3 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 10h20" />
+    </svg>
+    4. Payment Options
+  </h2>
+  <p class="text-black leading-relaxed ml-9">
+    We accept <strong>debit/credit cards, EFT, Apple Pay and mobile payments (like SnapScan or PayFast).</strong> payments are processed securely through our trusted payment gateways.
+  </p>
+</div>
+</div>
+    </main>
+
+    <!-- ✅ Footer -->
+
+    <footer class="bg-gray-800 text-gray-300 pt-10 pb-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
+                <div class="flex items-center space-x-2 mb-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7.589 2 4 5.589 4 10.001c0 4.28 4.223 8.243 7.734 11.488.136.12.321.191.509.191.187 0 .373-.071.51-.191C15.777 18.243 20 14.28 20 10.001 20 5.589 16.411 2 12 2zm0 14c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4z"/></svg><p>Johannesburg</p></div>
+                <p class="mb-2 text-sm ml-6">South Africa</p>
+                <div class="flex items-center space-x-2 mb-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 4.414L16.058 5.828c.843.955 1.488 2.067 1.905 3.267.417 1.2.625 2.457.625 3.75 0 5.514-4.486 10-10 10S-.016 16.515-.016 11c0-2.31 1.054-4.38 2.625-5.839L4.053 3.77c.39.406.591.93.587 1.472-.002.542-.204 1.066-.595 1.472L2.617 7.712c-.22.21-.334.498-.328.791.006.294.12.58.34.789 1.154 1.114 1.76 2.584 1.76 4.108 0 4.411 3.589 8 8 8s8-3.589 8-8c0-1.524-.606-2.994-1.76-4.108-.22-.21-.334-.498-.328-.791.006-.294.12-.58.34-.789l1.438-1.486c.39-.406.591-.93.587-1.472-.002-.542-.204-1.066-.595-1.472zM12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm3 10c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z"/></svg><p>+27 76 000 0000</p></div>
+                <div class="flex items-center space-x-2 text-sm"><svg class="h-4 w-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg><p><a href="mailto:info@h2hub.co.za" class="hover:text-blue-400 transition">info@h2hub.co.za</a></p></div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-blue-400 transition">About Us</a></li>
+                    <li><a href="Products.html" class="hover:text-blue-400 transition">Our Products</a></li>
+                    <li><a href="about.html#OurFeaturedBrands" class="hover:text-blue-400 transition">Our Featured Brands</a></li>
+                    <li><a href="contact.html" class="hover:text-blue-400 transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Customer Support</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">FAQs</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Delivery Information</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Return Policy</a></li>
+                    <li><a href="Customer.html" class="hover:text-blue-400 transition">Payment Options</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Trading Hours</h3>
+                <p class="mb-6 text-sm">Mon to Fri: 08:00 – 16:00</p>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"></svg></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-700 mt-6 pt-6 text-center text-xs text-gray-500">
+            <p>&copy; 2025 H2HUB. All rights reserved. | <a href="Ts&Cs.html#privacy-policy" class="hover:text-white underline transition">Privacy Policy</a> | <a href="Ts&Cs.html#terms-conditions" class="hover:text-white underline transition">Terms & Conditions</a></p>
+        </div>
+    </footer>
+  </body>
+</html>
